@@ -1,4 +1,3 @@
 package org.kiroff.shorteners.urls.event;
 
-public class ClickEvent {
-}
+public record ClickEvent(Long mappingId) {}

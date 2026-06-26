@@ -1,4 +1,6 @@
 package org.kiroff.shorteners.urls.dto;
 
-public class ShortenResponse {
-}
+public record ShortenResponse(
+        String shortCode,
+        String shortUrl
+) {}
