@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.kiroff.shorteners.urls.dto.ShortenRequest;
 import org.kiroff.shorteners.urls.dto.ShortenResponse;
 import org.kiroff.shorteners.urls.service.UrlShortenerService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,13 +21,13 @@ public class UrlShortenerController {
 
     private final UrlShortenerService service;
 
+    @Value("${app.base-url}")
+    private String baseUrl;
+
     @PostMapping("/shorten")
     public ShortenResponse shorten(@RequestBody @Valid ShortenRequest req) {
-        if(req.ttl() != null && req.ttl().toDays() > 7) {
-            throw new IllegalArgumentException("TTL must be less than 7 days");
-        }
         String code = service.shorten(req.url(), req.ttl());
-        return new ShortenResponse(code, "https://short.ly/" + code);
+        return new ShortenResponse(code, baseUrl + code);
     }
 
     @GetMapping("/{code:[a-zA-Z0-9]{5,10}}")

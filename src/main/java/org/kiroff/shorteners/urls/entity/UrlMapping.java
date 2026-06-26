@@ -26,15 +26,16 @@ public class UrlMapping {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false, length = 10)
+    @Column(unique = true, nullable = false, length = 10, updatable = false)
     private String shortCode;
 
     @Column(nullable = false, length = 2048)
     private String originalUrl;
 
+    @Column(updatable = false)
     private LocalDateTime createdAt;
     private LocalDateTime expiresAt;
 
     @Column(columnDefinition = "bigint default 0")
-    private Long clickCount;
+    private long clickCount;
 }

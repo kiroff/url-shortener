@@ -6,3 +6,22 @@ spring:
       enabled: true
   main:
     banner-mode: off
+  datasource:
+    url: jdbc:postgresql://localhost:5432/urlshortener
+    username: myuser
+    password: secret
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  docker:
+    compose:
+      lifecycle-management: start-and-stop
+
+app:
+  base-url: https://short.ly/
+  default-ttl-sec: 86400
